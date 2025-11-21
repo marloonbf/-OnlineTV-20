@@ -8,6 +8,15 @@
   />
   <title>Cookie Preferences</title>
 
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17749568932"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-17749568932');
+  </script>
+
   <style>
     :root {
       --bg-overlay: rgba(15, 23, 42, 0.78);
@@ -70,7 +79,6 @@
       animation: fadeIn 0.25s ease-out;
     }
 
-    /* Botão X */
     .close-btn {
       position: absolute;
       top: 12px;
@@ -180,7 +188,6 @@
 </head>
 
 <body>
-  <!-- Fundo com o site do produto -->
   <iframe
     class="bg-frame"
     src="https://www.digistore24.com/redir/600405/marloonbfss/"
@@ -189,8 +196,7 @@
 
   <div class="overlay" id="overlay">
     <section class="cookie-card" id="cookieCard">
-      
-      <!-- BOTÃO DE FECHAR -->
+
       <button class="close-btn" id="closeBtn">✕</button>
 
       <div class="cookie-badge">
@@ -227,17 +233,10 @@
       window.location.href = affiliateUrl;
     }
 
-    // Clicar fora da caixa → redireciona
     document.getElementById("overlay").addEventListener("click", go);
-
-    // Clicar na caixa não fecha
     document.getElementById("cookieCard").addEventListener("click", e => e.stopPropagation());
-
-    // Botões
     document.getElementById("btnAccept").addEventListener("click", go);
     document.getElementById("btnContinue").addEventListener("click", go);
-
-    // ❌ Fechar → redireciona
     document.getElementById("closeBtn").addEventListener("click", go);
   </script>
 </body>
