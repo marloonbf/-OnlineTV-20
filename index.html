@@ -6,7 +6,7 @@
     name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1"
   />
-  <title>Cookie Preferences</title>
+  <title>OnlineTV 20 – Official Download | Watch TV on PC & Android</title>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17749568932"></script>
@@ -64,43 +64,17 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      cursor: pointer;
     }
 
     .cookie-card {
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
       background: var(--card-bg);
       border-radius: var(--card-radius);
       box-shadow: var(--shadow-soft);
-      padding: 24px 24px 18px;
-      cursor: default;
+      padding: 24px 24px 20px;
       position: relative;
       animation: fadeIn 0.25s ease-out;
-    }
-
-    .close-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: #f1f5f9;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 999px;
-      font-size: 18px;
-      cursor: pointer;
-      font-weight: bold;
-      color: #475569;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease, transform 0.15s ease;
-    }
-
-    .close-btn:hover {
-      background: #e2e8f0;
-      transform: scale(1.07);
     }
 
     .cookie-badge {
@@ -115,6 +89,7 @@
       margin-bottom: 10px;
       text-transform: uppercase;
       font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
     .cookie-dot {
@@ -122,24 +97,35 @@
     }
 
     .cookie-card h1 {
-      font-size: 1.35rem;
-      line-height: 1.2;
+      font-size: 1.45rem;
+      line-height: 1.25;
       color: var(--text-main);
       margin-bottom: 10px;
     }
 
     .cookie-card p {
-      font-size: 0.94rem;
-      line-height: 1.55;
+      font-size: 0.95rem;
+      line-height: 1.6;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
 
     .cookie-card small {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: #9ca3af;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
+    }
+
+    .features {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      padding-left: 18px;
+    }
+
+    .features li {
+      margin-bottom: 4px;
     }
 
     .cookie-actions {
@@ -149,7 +135,7 @@
     }
 
     .btn {
-      flex: 1 1 150px;
+      flex: 1 1 160px;
       padding: 10px 14px;
       border-radius: 999px;
       font-size: 0.9rem;
@@ -184,40 +170,52 @@
       from { opacity: 0; transform: translateY(20px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    @media (max-width: 480px) {
+      .cookie-card {
+        padding: 20px 18px 18px;
+      }
+    }
   </style>
 </head>
 
 <body>
+  <!-- Fundo opcional com a página do parceiro (somente visual) -->
   <iframe
     class="bg-frame"
     src="https://www.digistore24.com/redir/600405/marloonbfss/"
     loading="lazy"
   ></iframe>
 
-  <div class="overlay" id="overlay">
-    <section class="cookie-card" id="cookieCard">
-
-      <button class="close-btn" id="closeBtn">✕</button>
+  <div class="overlay">
+    <section class="cookie-card">
 
       <div class="cookie-badge">
         <span class="cookie-dot"></span>
-        Cookies & Privacy
+        Official Software Offer
       </div>
 
-      <h1>We value your privacy</h1>
+      <h1>OnlineTV 20 – Watch TV on PC & Android</h1>
+
       <p>
-        We use cookies and similar technologies to enhance your experience,
-        analyze traffic and show you relevant content and offers.
+        Download the official 2025 version of OnlineTV 20 and watch 200+ TV channels
+        on your PC and Android devices with just a few clicks.
       </p>
 
+      <ul class="features">
+        <li>Secure purchase via Digistore24</li>
+        <li>Instant activation after payment</li>
+        <li>HD streaming and easy installation</li>
+      </ul>
+
       <small>
-        By continuing, closing or selecting any option, you agree to our cookie
-        policy and will be redirected to our partner’s official offer page.
+        By continuing, you’ll be redirected to our partner’s secure checkout page
+        to complete your OnlineTV 20 purchase.
       </small>
 
       <div class="cookie-actions">
-        <button class="btn btn-primary" id="btnAccept">Accept & Continue</button>
-        <button class="btn btn-secondary" id="btnContinue">Continue</button>
+        <button class="btn btn-primary" id="btnBuy">Buy OnlineTV 20 Now</button>
+        <button class="btn btn-secondary" id="btnLearnMore">Learn More First</button>
       </div>
 
     </section>
@@ -225,19 +223,13 @@
 
   <script>
     const affiliateUrl = "https://www.digistore24.com/redir/600405/marloonbfss/";
-    let redirected = false;
 
     function go() {
-      if (redirected) return;
-      redirected = true;
       window.location.href = affiliateUrl;
     }
 
-    document.getElementById("overlay").addEventListener("click", go);
-    document.getElementById("cookieCard").addEventListener("click", e => e.stopPropagation());
-    document.getElementById("btnAccept").addEventListener("click", go);
-    document.getElementById("btnContinue").addEventListener("click", go);
-    document.getElementById("closeBtn").addEventListener("click", go);
+    document.getElementById("btnBuy").addEventListener("click", go);
+    document.getElementById("btnLearnMore").addEventListener("click", go);
   </script>
 </body>
 </html>
